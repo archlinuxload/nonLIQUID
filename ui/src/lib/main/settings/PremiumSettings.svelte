@@ -1,7 +1,7 @@
 <script>
     import ToggleSetting from "../../settings/ToggleSetting.svelte";
     import SettingWrapper from "../../settings/SettingWrapper.svelte";
-    import nonLIQUIDAccount from "../../settings/nonLIQUIDAccount.svelte";
+    import LiquidBounceAccount from "../../settings/LiquidBounceAccount.svelte";
     import Description from "../../settings/Description.svelte";
     import ButtonSetting from "../../settings/ButtonSetting.svelte";
     import {invoke} from "@tauri-apps/api/core";
@@ -43,7 +43,7 @@
 
 {#if clientAccount}
     <SettingWrapper title={$_("settings.premium.accountInformation")}>
-        <nonLIQUIDAccount account={clientAccount} />
+        <LiquidBounceAccount account={clientAccount} />
     </SettingWrapper>
 
     {#if !clientAccount.premium}
