@@ -61,11 +61,7 @@
       "appimage": {
         "bundleMediaFramework": true
       },
-      "deb": {
-        "files": {
-          "/usr/share/metainfo/net.nonliquid.launcher.metainfo.xml": "../../packaging/linux/net.nonliquid.launcher.metainfo.xml"
-        }
-      }
+      "deb": {}
     },
     "macOS": {
       "entitlements": null,
