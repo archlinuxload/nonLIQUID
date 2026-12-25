@@ -1,0 +1,123 @@
+name: Build
+on:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build-tauri:
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: macos-latest
+            args: >-
+              --target aarch64-apple-darwin
+          - platform: macos-15-intel
+            args: >-
+              --target x86_64-apple-darwin
+          - platform: ubuntu-22.04
+            args: >-
+
+          - platform: ubuntu-22.04-arm
+            args: >-
+
+          - platform: windows-latest
+            args: >-
+
+          - platform: windows-11-arm
+            args: >-
+
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - name: Checkout repository and submodules
+        uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - name: setup node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 21
+
+      - name: setup bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: install Rust stable
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: >-
+            ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin' || matrix.platform == 'macos-15-intel' && 'x86_64-apple-darwin' || '' }}
+
+      - name: install dependencies (ubuntu only)
+        if: startsWith(matrix.platform, 'ubuntu')
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf libx11-dev xorg-dev libglu1-mesa-dev libglib2.0-0 xdg-utils
+
+      - name: Cache Bun dependencies
+        uses: actions/cache@v5
+        with:
+          path: ~/.bun/install/cache
+          key: ${{ runner.os }}-bun-${{ hashFiles('ui/bun.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-bun-
+
+      - name: Setup Cargo dependency cache
+        uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: shared
+
+      - name: install app dependencies and build it
+        working-directory: ui
+        run: |
+          bun install
+          bun run build
+
+      - name: Build and release
+        if: "startsWith(github.event.head_commit.message, 'release: ')"
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_KEY_PASSWORD }}
+        with:
+          projectPath: crates/launcher
+          tauriScript: bun run --cwd ../../ui launcher
+          retryAttempts: 2
+          args: >-
+            ${{ matrix.args }}
+          tagName: v__VERSION__
+          releaseName: Release v__VERSION__
+          releaseBody: See the assets to download and install this version.
+          releaseDraft: true
+          prerelease: false
+
+      - name: Build
+        id: build
+        if: "!startsWith(github.event.head_commit.message, 'release: ')"
+        uses: tauri-apps/tauri-action@v0
+        env:
+          TRANSLATIONS_CHANNEL: next
+        with:
+          projectPath: crates/launcher
+          tauriScript: bun run --cwd ../../ui launcher
+          args: >-
+            ${{ matrix.args }} --config {"bundle":{"createUpdaterArtifacts":false}}
+
+      - name: Upload artifacts
+        if: "!startsWith(github.event.head_commit.message, 'release: ')"
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.platform }}-${{ strategy.job-index }}
+          path: ${{ join(fromJSON(steps.build.outputs.artifactPaths), fromJSON('"\n"')) }}
+          retention-days: 14

@@ -1,0 +1,40 @@
+[workspace]
+members = ["crates/minecraft", "crates/liquidbounce", "crates/gui", "crates/launcher"]
+resolver = "2"
+
+[workspace.package]
+version = "0.8.0"
+authors = ["arch linux load"]
+license = "GNU General Public License v3.0"
+homepage = "https://github.com/archlinuxload/nonLIQUID"
+repository = "https://github.com/archlinuxload/nonLIQUID"
+edition = "2021"
+rust-version = "1.95"
+
+[workspace.dependencies]
+liquidbounce = { path = "crates/liquidbounce" }
+liquidlauncher-gui = { path = "crates/gui" }
+liquidlauncher-minecraft = { path = "crates/minecraft" }
+async_zip = { version = "^0.0.19", features = ["chrono", "tokio-fs", "deflate"] }
+tracing = "^0.1"
+tokio = { version = "^1", features = ["full"] }
+anyhow = "^1.0"
+backon = { version = "^1.6.0", default-features = false, features = ["tokio-sleep"] }
+dirs = "^7.0"
+os_info = "3"
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1.2", features = ["serde", "v4"] }
+path-absolutize = "^4.0.1"
+tauri = { version = "~2.12.7", features = ["macos-private-api"] }
+tauri-plugin-opener = "^2.7.3"
+reqwest = { version = "0.13.1", default-features = false, features = ["http2", "charset", "rustls", "system-proxy", "gzip", "json"] }
+minecraft-auth = "0.1.1"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+semver = "1"
+tempfile = "3"
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1
