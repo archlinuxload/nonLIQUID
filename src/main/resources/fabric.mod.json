@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "nonliquid",
+  "version": "${version}",
+  "name": "nonLIQUID",
+  "description": "A free mixin-based injection hacked-client for Minecraft using the Fabric modding toolchain.",
+  "authors": [
+    "arch linux load"
+  ],
+  "contributors": $contributors,
+  "contact": {
+    "homepage": "https://github.com/archlinuxload/nonLIQUID",
+    "sources": "https://github.com/archlinuxload/nonLIQUID",
+    "issues": "https://github.com/archlinuxload/nonLIQUID/issues"
+  },
+  "license": "GNU General Public License v3.0",
+  "icon": "resources/nonliquid/icon_64x64.png",
+  "environment": "client",
+  "entrypoints": {
+    "main": []
+  },
+  "custom": {
+    "modmenu": {
+      "links": {
+        "nonliquid.generic.forum": "https://forums.ccbluex.net/"
+      }
+    }
+  },
+  "mixins": [
+    "nonliquid.mixins.json"
+  ],
+  "depends": {
+    "minecraft": ["${minecraft_version}"],
+    "fabricloader": ">=${min_loader_version}",
+    "fabric-language-kotlin": ">=${fabric_kotlin_version}"
+  },
+  "suggests": {
+    "fabric": ">=${fabric_version}",
+    "viafabricplus": ">=${viafabricplus_version}"
+  },
+  "breaks": {
+    "viafabricplus": "<${viafabricplus_version}"
+  },
+  "accessWidener": "nonliquid.accesswidener"
+}

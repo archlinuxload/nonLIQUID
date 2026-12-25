@@ -1,0 +1,83 @@
+{
+  "bonk": {
+    "sounds": ["nonliquid:bonk"]
+  },
+  "click": {
+    "sounds": ["nonliquid:click"]
+  },
+  "pop": {
+    "sounds": ["nonliquid:pop"]
+  },
+  "uwu": {
+    "sounds": ["nonliquid:uwu"]
+  },
+  "nya": {
+    "sounds": ["nonliquid:nya"]
+  },
+  "tung": {
+    "sounds": ["nonliquid:tung"]
+  },
+  "meow": {
+    "sounds": ["nonliquid:meow"]
+  },
+  "boykisser-1": {
+    "sounds": ["nonliquid:boykisser/boykisser-1"]
+  },
+  "boykisser-2": {
+    "sounds": ["nonliquid:boykisser/boykisser-2"]
+  },
+  "boykisser-3": {
+    "sounds": ["nonliquid:boykisser/boykisser-3"]
+  },
+  "boykisser-4": {
+    "sounds": ["nonliquid:boykisser/boykisser-4"]
+  },
+  "boykisser-5": {
+    "sounds": ["nonliquid:boykisser/boykisser-5"]
+  },
+  "boykisser-6": {
+    "sounds": ["nonliquid:boykisser/boykisser-6"]
+  },
+  "click-1": {
+    "sounds": ["nonliquid:click/click-1"]
+  },
+  "click-2": {
+    "sounds": ["nonliquid:click/click-2"]
+  },
+  "click-3": {
+    "sounds": ["nonliquid:click/click-3"]
+  },
+  "moan-1": {
+    "sounds": ["nonliquid:moan/moan-1"]
+  },
+  "moan-2": {
+    "sounds": ["nonliquid:moan/moan-2"]
+  },
+  "moan-3": {
+    "sounds": ["nonliquid:moan/moan-3"]
+  },
+  "moan-4": {
+    "sounds": ["nonliquid:moan/moan-4"]
+  },
+  "bring": {
+    "sounds": ["nonliquid:bring"]
+  },
+  "glass-1": {
+    "sounds": ["nonliquid:glass/glass-1"]
+  },
+  "glass-2": {
+    "sounds": ["nonliquid:glass/glass-2"]
+  },
+  "glass-3": {
+    "sounds": ["nonliquid:glass/glass-3"]
+  },
+  "soft": {
+    "sounds": ["nonliquid:soft"]
+  },
+  "magicsquash": {
+    "sounds": ["nonliquid:magicsquash"]
+  },
+  "squash": {
+    "sounds": ["nonliquid:squash"]
+  }
+}
